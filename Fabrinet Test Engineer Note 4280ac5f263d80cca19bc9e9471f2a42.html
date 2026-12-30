@@ -1,0 +1,832 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Fabrinet Test Engineer Note</title><meta name="data-notion-page-icon" content="📝"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%93%9D%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="4280ac5f-263d-80cc-a19b-c9e9471f2a42" class="page sans" data-notion-page-icon="📝"><header><img class="page-cover-image" src="https://app.notion.com/images/page-cover/texturelabs_glass_124S.jpg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon" data-emoji="📝"></span></div><h1 class="page-title" dir="auto">Fabrinet Test Engineer Note</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="4290ac5f-263d-8074-b247-fb671eead868" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Table of content</span></strong></p><nav id="4290ac5f-263d-80ef-872f-d4ecfcfc65f5" class="block-color-gray table_of_contents" data-notion-highlight="gray" data-notion-toc="" dir="ltr"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#4280ac5f-263d-809c-80ca-e33b503cba07"><mark class="highlight-default" data-notion-highlight="default">mCVT </mark>🎯</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#4280ac5f-263d-8007-a4cc-f31334319942"><mark class="highlight-default" data-notion-highlight="default">Testing Method </mark>🎯</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#4310ac5f-263d-80b5-ac7a-c7bb2b6124a1">Common <strong>Equipment </strong>🎯</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#4310ac5f-263d-80ed-9b18-d319d8749786">Cisco Line Card (LC)</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#4310ac5f-263d-8004-a00d-de874789f7a7">Cisco Fabric Card (FC)</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#4320ac5f-263d-80b7-8683-fa766d1024e9">Cisco Blank Filler Card</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#4320ac5f-263d-80e3-8133-f027c5f27c59"><mark class="highlight-default_background" data-notion-highlight="default_background">Transport Node Controller (TNC)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#4320ac5f-263d-803f-9389-cda09f52a586">Cisco Controller Card / Control Card</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#4360ac5f-263d-8013-924e-feed2a81cf0c">Terminology 🎯</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#4360ac5f-263d-80f3-a7b0-c86e9fe46d6f">Cisco NCS</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#4360ac5f-263d-8075-92ec-fb6cf5949a1c">Main Series Overview</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#4290ac5f-263d-8081-8f1e-d2100a323964">Test Station 🎯</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#4290ac5f-263d-80d4-8b70-cd602719c193">mCVT4K 130 🔘</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#4290ac5f-263d-8052-b150-e0f600588311"><strong>Equipment</strong> for mCVT4k_130</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#42a0ac5f-263d-8021-a52b-edaee393af97"><strong>Equipment in Test Rack</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42a0ac5f-263d-803c-b80c-e3660c5d8366"><mark class="highlight-blue_background" data-notion-highlight="blue_background">1) Terminal Server / Access Server cisco 2500 series</mark><br/></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42a0ac5f-263d-803e-90ff-eb771869d788"><mark class="highlight-blue_background" data-notion-highlight="blue_background">2) Cisco Catalyst 3560G</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42a0ac5f-263d-8059-a303-de41e2be17c7"><mark class="highlight-blue_background" data-notion-highlight="blue_background">3) Spirent SmartBits 600B (TeraMetrics 10G XENPAK Module)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42a0ac5f-263d-80d4-9eb3-e420cdceb354"><mark class="highlight-blue_background" data-notion-highlight="blue_background">4) Rack Server 1U Eclipse</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42a0ac5f-263d-80f8-a1f7-f6d6fdb26b8e"><mark class="highlight-blue_background" data-notion-highlight="blue_background">5) Cisco UCS C22 M3</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42a0ac5f-263d-801f-98e7-cc183c85b984"><mark class="highlight-blue_background" data-notion-highlight="blue_background">6) Cisco UCS C220 M5</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42a0ac5f-263d-800e-b6fc-d563ef18793f"><mark class="highlight-blue_background" data-notion-highlight="blue_background">7) VIAVI ONT-602 CFP2-D</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42a0ac5f-263d-8008-bb39-c13ccfc604fc"><mark class="highlight-blue_background" data-notion-highlight="blue_background">8) Cisco  C8300-2N2S-6T(Catalyst 8000 Edge Platforms)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42a0ac5f-263d-80c8-bb0e-fcd12a25f41a"><mark class="highlight-blue_background" data-notion-highlight="blue_background">9) VIAVI ONT-800 Series</mark></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#42a0ac5f-263d-8020-9957-ca3b7030a258"><strong>Equipment in Chamber</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42b0ac5f-263d-805c-a82c-cc9c996f96af"><mark class="highlight-blue_background" data-notion-highlight="blue_background">1) Cisco NCS 4000 Power System Unit</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42b0ac5f-263d-8048-b23a-e05b7638ed5c"><mark class="highlight-blue_background" data-notion-highlight="blue_background">2) ECU (External Connection Unit)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42b0ac5f-263d-80cd-b294-cb1f8123dc71"><mark class="highlight-blue_background" data-notion-highlight="blue_background">3) Universal line card converges Dense Wavelength-Division Multiplexing (DWDM)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42b0ac5f-263d-8097-980d-f3003ab3d9e4"><mark class="highlight-blue_background" data-notion-highlight="blue_background">4) </mark><mark class="highlight-blue_background" data-notion-highlight="blue_background"><strong>Fabric line cards</strong></mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#42b0ac5f-263d-8002-9b85-ea7e4ce95c4d"><mark class="highlight-blue_background" data-notion-highlight="blue_background">5) Line Card</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4300ac5f-263d-8076-a73c-da459d454a6d"><mark class="highlight-blue_background" data-notion-highlight="blue_background">6) 24-Port Line Card</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#4300ac5f-263d-8082-816e-fe432bab4b53">mCVT2K 44 And 132 🔘</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#4300ac5f-263d-8087-8069-cd9e063e8b9f"><strong>Equipment in Test Rack</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4300ac5f-263d-8040-9dba-eb1da513e766"><mark class="highlight-blue_background" data-notion-highlight="blue_background">1) Cisco Catalyst 3750 Series</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4300ac5f-263d-8004-961e-cb10692e4e6f"><mark class="highlight-blue_background" data-notion-highlight="blue_background">2) Cisco Catalyst 2960-X Series</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4300ac5f-263d-8026-8277-e0c083e6764e"><mark class="highlight-blue_background" data-notion-highlight="blue_background">3) Cisco 2901 K9</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4300ac5f-263d-80c5-a36d-d93632e0516d"><mark class="highlight-blue_background" data-notion-highlight="blue_background">4) Cisco UCS C220 M5</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4310ac5f-263d-80d3-b5e9-fe62ca1abe59"><mark class="highlight-blue_background" data-notion-highlight="blue_background">5) Power Cycling Box</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4310ac5f-263d-80e2-9d66-c1879cfba6b1"><mark class="highlight-blue_background" data-notion-highlight="blue_background">6) Cisco 2811</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4310ac5f-263d-80fb-94ac-ede1c46017e6"><mark class="highlight-blue_background" data-notion-highlight="blue_background">7) KeySight N6702C</mark></a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#4310ac5f-263d-80d3-a4ea-e8ddadce8b17"><strong>Equipment in Chamber</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4310ac5f-263d-808f-ad2a-c810169c60cb"><mark class="highlight-blue_background" data-notion-highlight="blue_background">1) Transport Node Controller (NCS2K-TNCS-2O-K9 OR TNCS-2O)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4310ac5f-263d-8039-8a38-d3eb00f68502"><mark class="highlight-blue_background" data-notion-highlight="blue_background">2) Line Card (15454-M-10X10G-LC)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4310ac5f-263d-8076-b342-c9df3343e0d5"><mark class="highlight-blue_background" data-notion-highlight="blue_background">3) Blank Filler Card (</mark><mark class="highlight-blue_background" data-notion-highlight="blue_background"><strong>15454-M-FILLER=)</strong></mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4310ac5f-263d-808a-bc98-c8e0549c18e3"><mark class="highlight-blue_background" data-notion-highlight="blue_background">4) TNC (NCS2K-TNCS-K9)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4310ac5f-263d-80db-b7df-c8298fa969d0"><mark class="highlight-blue_background" data-notion-highlight="blue_background">5) Shelf Virtualization Orchestrator (SVO) (NCS2K-SVO-K9)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4320ac5f-263d-80b5-80dc-f2d84a78ebe9"><mark class="highlight-blue_background" data-notion-highlight="blue_background">6) TNC (154554-M-TNCE-K9)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4320ac5f-263d-80de-862a-f857f941138b"><mark class="highlight-blue_background" data-notion-highlight="blue_background">7) Line Card (NCS2K-400G-XP=)</mark></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#4330ac5f-263d-80c5-a463-fba230e80b91">mCVT1K 89 🔘</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#4330ac5f-263d-8034-9ac8-e046080ba190"><strong>Equipment in Test Rack</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4360ac5f-263d-80d0-85c6-f3e51157a715">1) <mark class="highlight-blue_background" data-notion-highlight="blue_background">Cisco Catalyst 2960-X Series</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4360ac5f-263d-803e-99b1-edc3eeb6365d">2) <mark class="highlight-blue_background" data-notion-highlight="blue_background">Cisco UCS C22 M3</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4360ac5f-263d-8042-b9d0-c714a2f22ed8">3) <mark class="highlight-blue_background" data-notion-highlight="blue_background">Cisco UCS C220 M5</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4360ac5f-263d-80fb-a432-fea093303346"><mark class="highlight-blue_background" data-notion-highlight="blue_background">4) Rack Server 1U Eclipse</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4360ac5f-263d-80aa-a360-e6714ace2b64">5) VIAVI ONT-602 CFP2-D</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4370ac5f-263d-802f-bc88-e95da057b8f8">6) <strong>Server Technology</strong> rackmount intelligent power distribution unit (PDU)</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4370ac5f-263d-80a4-bee0-e01bd7ac5bb4">7) Elektronika SM 100 AR75</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4370ac5f-263d-80e6-a2e8-c744ecc01c64">8) Spirent SPT N4U</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4360ac5f-263d-804f-81f0-f650b80de6ec">9) <mark class="highlight-blue_background" data-notion-highlight="blue_background">Power Cycling Box</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4370ac5f-263d-809b-9b2d-c2936b041cf5">10) Cisco 2901 K9</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4370ac5f-263d-803b-a9df-f791896696b1">11) Cisco C8300-2N2S-6T(Catalyst 8000 Edge Platforms)</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4370ac5f-263d-8022-8139-d7684ffa1a9a">12) Sorensen DCS60-20E</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4370ac5f-263d-80be-8086-d382686252a6">13) Spirent SmartBits 6000C</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#4390ac5f-263d-80e7-9467-d329a10a5a99"><strong>Equipment in Chamber</strong></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#4460ac5f-263d-8026-8d3e-c47986538ac2">mCVT2K 131 🔘</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#4460ac5f-263d-801a-a69b-c6d7af1b6485"><strong>Equipment in Test Rack</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-80c8-8ba1-dd7666a4d279">1) Cisco Catalyst 3750</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-80ed-8ec1-e6a80cf502ab">2) Cisco UCS C22 M3</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-80c6-85b8-ec631bb91f20">3) <strong>Cisco UCS C220</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-807d-926f-f65d52ec5d4b">4) <strong>Cisco UCS C220 M5</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-80fa-94d0-dd783431e51a">5) Power Cycing Box</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-80b3-a7c5-eebc1390808f">6) Cisco 2901 K9</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-809a-a524-c46850fadfe0">7) Cisco 2811</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-80e4-913b-f0434f738e94">8) Spirent SPT N4U</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-808e-9d2e-ea61797f7cfd">9) Fiber Lab 3200</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#4460ac5f-263d-80fd-9b4e-d2dd8b6aa61f"><strong>Equipment in Chamber</strong></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#4460ac5f-263d-8054-ace9-df7194a6fac8">mCVT1K 129 🔘</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#4460ac5f-263d-8050-9f1f-e9ce21573220"><strong>Equipment in Test Rack</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-8071-878a-d9accbd66492">1) <strong>Cisco Catalyst 2960 </strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-8013-844a-f8718c017553">2) Cisco Catalyst 2960-X Series</a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-8058-8fc5-f2b14f24cc07">3) <strong>Cisco ONE ISR 4331</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-80f4-af71-cc8c9ae05b5e">4) <strong>Cisco UCS C22 M3</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-806e-aafa-e12fccc80edf">5) <strong>Cisco C220 M5</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-806a-bc95-f710b58806b0">6) Cisco C8300-2N2S-6T (Catalyst 8000 Edge Platforms) With <strong>Ethernet Switch Service Module</strong></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-80d5-9951-dd38d28dde7a"><mark class="highlight-blue_background" data-notion-highlight="blue_background">7) Power Cycling Box</mark></a></div><div class="table_of_contents-item table_of_contents-indent-3"><a class="table_of_contents-link" href="#4460ac5f-263d-8083-a80d-f689005f76ee">8) Cisco 2901 K9</a></div><div class="table_of_contents-item table_of_contents-indent-2"><a class="table_of_contents-link" href="#4460ac5f-263d-80ff-9783-d85089a0fd46"><strong>Equipment in Chamber</strong></a></div></nav><h1 id="4280ac5f-263d-809c-80ca-e33b503cba07" class="" dir="auto"><mark class="highlight-default" data-notion-highlight="default">mCVT </mark>🎯</h1><p id="4280ac5f-263d-8050-a96f-da7ebfc651d2" class="" dir="auto">The test engineer is working under mCVT(<mark class="highlight-default" data-notion-highlight="default">Manufacturing Change Validation Test</mark>), which is split into two subgroups</p><div id="4280ac5f-263d-8072-aea4-c75f39171d77" class="column-list" data-notion-column-list="" dir="auto"><div id="4280ac5f-263d-808b-9dbc-cc25eaf12053" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><ol type="1" id="4280ac5f-263d-802a-8bd0-cb8f23a1cdf8" class="numbered-list" start="1" dir="auto"><li><strong>OTBU</strong> (Optical Transport Business Unit)</li></ol><p id="4280ac5f-263d-8033-9f7d-e0019d4c96f8" class="" dir="auto">
+</p></div><div id="4280ac5f-263d-8095-b46f-cbbddfb88952" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><ol type="1" id="4280ac5f-263d-8032-be03-c291a6054639" class="numbered-list" start="2" dir="auto"><li><strong>Non-OTBU</strong></li></ol><ul id="4280ac5f-263d-8061-a579-d2b26bbd1f88" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>SRGBU <br/></strong>(Service Routing Business Unit)</li></ul><ul id="4280ac5f-263d-803d-89bf-d449c7e3cdba" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>WNBU</strong> <br/>(Wireless Networking Business Unit)</li></ul><ul id="4280ac5f-263d-8031-ab6e-db1f14987502" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ERBU</strong><br/>(Edge Routing Business Unit)</li></ul><ul id="4280ac5f-263d-8010-b7e4-c21d156f08a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>CRBU</strong><br/>(Core Routing Business Unit)</li></ul><ul id="4280ac5f-263d-8033-90ee-e62d59657e82" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>INSBU</strong><br/>(INsemi Business Unit)</li></ul><ul id="4280ac5f-263d-80dd-bcdf-db3d190368e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>TMGDFBU</strong><br/>(Transceiver Module Group Direct Fulfillment Business Unit)</li></ul><p id="4280ac5f-263d-8063-a890-dcadd9c332e8" class="" dir="auto">
+</p></div></div><h1 id="4280ac5f-263d-8007-a4cc-f31334319942" class="" dir="auto"><mark class="highlight-default" data-notion-highlight="default">Testing Method </mark>🎯</h1><p id="4280ac5f-263d-80a5-b34f-c061f6447979" class="" dir="auto">Nowadays, we have 2 criteria methods for testing products based on wiring style; we call them AP2 and APC, Both AP2 and APC using <strong>“Diact (like White-box testing)”</strong> or <strong>“XR (like E2E testing)”</strong> software for testing </p><div id="4280ac5f-263d-8041-956c-e8f3b15b6a00" class="column-list" data-notion-column-list="" dir="auto"><div id="4280ac5f-263d-8056-b449-eff395a2e7ee" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><p id="4280ac5f-263d-8092-ae29-c9daeda1122a" class="" dir="auto"><strong>AP2</strong></p><p id="4280ac5f-263d-80be-b258-d684fabbe10b" class="" dir="auto">We can call AP2 as the <em><strong>old-style</strong></em> wiring because there is no ISR(Integrated Services Router), When you need to test the product as AP2, the wiring may look like this<br/>    <mark class="highlight-default" data-notion-highlight="default"><mark class="highlight-blue_background" data-notion-highlight="blue_background">Local Lan</mark></mark><br/>            |<br/>            |<br/>           ⌄<br/>   <mark class="highlight-default" data-notion-highlight="default"> </mark><mark class="highlight-default" data-notion-highlight="default"><mark class="highlight-brown_background" data-notion-highlight="brown_background">UCS Server</mark></mark> —&gt; <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">SWITCH</mark>  |<br/>                                                    |<br/>                                                    |<br/>    <mark class="highlight-brown_background" data-notion-highlight="brown_background">Eclipse Server</mark> — — — — • —  &gt; <mark class="highlight-red_background" data-notion-highlight="red_background">Chamber </mark>                                                                            |<br/>                                                                          |<br/>                                                                         ⌄ <br/>                                                                     <mark class="highlight-teal_background" data-notion-highlight="teal_background">Product</mark></p><p id="4280ac5f-263d-8085-adb8-fc51118d459c" class="" dir="auto">                                                                  </p><p id="4310ac5f-263d-80b5-a665-c366cd406f4f" class="" dir="auto">
+</p></div><div id="4280ac5f-263d-80bf-bc46-fb5ddbf14be2" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><p id="4280ac5f-263d-8094-b209-f7b94b82073b" class="" dir="auto"><strong>APC</strong></p><p id="4280ac5f-263d-8080-8fdc-ff1ce18f7f0e" class="" dir="auto">We can call APC as the <em><strong>new-style</strong></em> wiring because everything is configured via ISR. When you need to test the product as APC, the wiring may look like this</p><p id="4280ac5f-263d-801c-a66f-e93baac8df03" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">Local Lan</mark><br/>          |<br/>          |<br/>         ⌄</p><p id="4280ac5f-263d-8011-907b-f73d2722a650" class="" dir="auto">        <mark class="highlight-yellow_background" data-notion-highlight="yellow_background">ISR</mark> — — — — — — |<br/>                                               |<br/>                                               • — &gt; <mark class="highlight-red_background" data-notion-highlight="red_background">Chamber</mark><br/>                                               |                 |<br/>                                               |                 |<br/>                                               |                ⌄<br/>                                               |          <mark class="highlight-teal_background" data-notion-highlight="teal_background">Product</mark><br/>        <mark class="highlight-brown_background" data-notion-highlight="brown_background">UCS Server</mark> — — —  |</p><p id="4280ac5f-263d-803a-97c5-f4a4157c5521" class="" dir="auto">        <mark class="highlight-brown_background" data-notion-highlight="brown_background">Eclipse Server — —   |</mark></p></div></div><h1 id="4310ac5f-263d-80b5-ac7a-c7bb2b6124a1" class="" dir="auto">Common <strong>Equipment </strong>🎯</h1><p id="4310ac5f-263d-802c-a223-da6383d8d1a4" class="" dir="auto">Sections below will show you equipment requires for testing and many equipment in chamber is mostly refer to the same thing but various in version, this list will show common equipment</p><h2 id="4310ac5f-263d-80ed-9b18-d319d8749786" class="" dir="auto">Cisco Line Card (LC)</h2><p id="4310ac5f-263d-80e8-b7ab-ebebb0e7f747" class="" dir="auto">A <strong>Cisco line card</strong> is <strong>a modular circuit board that slides into a modular router or switch chassis to provide physical network ports and handle traffic forwarding</strong>. Instead of buying a whole new chassis when you need more ports or faster speeds, you add or swap line cards.</p><h2 id="4310ac5f-263d-8004-a00d-de874789f7a7" class="" dir="auto">Cisco Fabric Card (FC)</h2><p id="4310ac5f-263d-8073-8761-e6b627ca7304" class="" dir="auto">A <strong>Cisco fabric card</strong> is <strong>a hardware module installed inside a modular Cisco router or switch chassis that provides the high-speed internal switching backplane (switch fabric) connecting line cards to one another</strong>. Instead of forcing traffic across a slower shared bus, it routes data internally between ingress and egress line cards at high bandwidth and with redundancy.</p><h2 id="4320ac5f-263d-80b7-8683-fa766d1024e9" class="" dir="auto">Cisco Blank Filler Card</h2><p id="4320ac5f-263d-8031-95ae-f341a79c3809" class="" dir="auto">A passive cover plate or dummy module installed in unused slots of a Cisco router, switch, or optical chassis to keep cooling airflow directed properly, block electromagnetic interference (EMI), and keep dust out of the system</p><h2 id="4320ac5f-263d-80e3-8133-f027c5f27c59" class="" dir="auto"><mark class="highlight-default_background" data-notion-highlight="default_background">Transport Node Controller (TNC)</mark></h2><p id="4320ac5f-263d-8021-9e33-de6b6e7f4353" class="" dir="auto"><br/>On platforms like the <strong>Cisco ONS 15454</strong> and <strong>Cisco Network Convergence System (NCS) 2000 Series</strong>, the <strong>TNC</strong> is <strong>a controller line card</strong></p><h2 id="4320ac5f-263d-803f-9389-cda09f52a586" class="" dir="auto">Cisco Controller Card / Control Card</h2><p id="4320ac5f-263d-8000-a38e-e2a29aff5fe0" class="" dir="auto">A management and supervision module inside a modular Cisco chassis that initializes the system, configures line cards, monitors hardware health and alarms, and handles network management traffic</p><h1 id="4360ac5f-263d-8013-924e-feed2a81cf0c" class="" dir="auto">Terminology 🎯</h1><h2 id="4360ac5f-263d-80f3-a7b0-c86e9fe46d6f" class="" dir="auto">Cisco NCS</h2><p id="4360ac5f-263d-80df-917d-cea1cd26c23b" class="" dir="auto"><strong>Cisco NCS</strong> stands for <strong><a href="https://www.cisco.com/site/us/en/products/networking/optical-networking/network-convergence-system-1000-series/index.html">Cisco Network Convergence System</a></strong>, a family of high-capacity routing and optical networking platforms built for service providers, large enterprises, and data centers. It converges IP/MPLS routing and optical transport (such as DWDM and OTN) to handle high-bandwidth traffic, automation, and programmable network operations.</p><h3 id="4360ac5f-263d-8075-92ec-fb6cf5949a1c" class="" dir="auto">Main Series Overview</h3><ul id="4360ac5f-263d-8061-b5c7-e73eff85dc1a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>NCS 1000 Series</strong>: High-density optical transport platforms designed for data center interconnect (DCI) and long-haul optical networking</li></ul><ul id="4360ac5f-263d-8020-9d85-f2cd162027a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>NCS 2000 Series</strong>: Optical networking systems for Dense Wavelength-Division Multiplexing (DWDM) and ultra-long-haul transport. Check the <strong><a href="https://www.cisco.com/site/us/en/products/networking/optical-networking/network-convergence-system-2000-series/index.html">Cisco Network Convergence System 2000 Series page</a></strong> for hardware and control-plane details.</li></ul><ul id="4360ac5f-263d-8049-a7c9-e60ba838f968" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>NCS 4000 Series</strong>: Converged packet-optical transport platforms that bridge IP/MPLS and optical layers, supporting TDM migration, OTN, and coherent DWDM.</li></ul><ul id="4360ac5f-263d-8048-8900-d218ca72b17b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>NCS 500 Series</strong>: Access and aggregation routers (including 520, 540, and 560 models) aimed at 5G transport, Carrier Ethernet, and edge deployments.</li></ul><ul id="4360ac5f-263d-8040-9669-da20bf5423c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>NCS 5500 &amp; 5700 Series</strong>: High-density 100G/400G routing platforms running Cisco IOS XR for metro, WAN aggregation, and data center environments. Explore the <strong><a href="https://www.cisco.com/site/us/en/products/networking/sdwan-routers/network-convergence-system-5500-series/index.html">Cisco Network Convergence System 5500 Series page</a></strong> for architecture and port options.</li></ul><h1 id="4290ac5f-263d-8081-8f1e-d2100a323964" class="" dir="auto">Test Station 🎯</h1><p id="4290ac5f-263d-80a0-8c5d-c7f37c08cfc5" class="" dir="auto">mCVT take care of 5 test stations for cisco product series 1K, 2K and 4K, “{number}_K” indicate how carrier and enterprise networks have evolved toward converged packet-optical transport, high-density routing, automation, and 5G/cloud readiness</p><h2 id="4290ac5f-263d-80d4-8b70-cd602719c193" class="" dir="auto">mCVT4K 130 🔘</h2><figure id="4290ac5f-263d-8086-9975-c348f7beba6f" class="image" data-notion-image="IMG_2398.jpg" dir="ltr"><a href="IMG_2398.jpg"><img style="width:704px" src="IMG_2398.jpg"/></a></figure><figure id="42a0ac5f-263d-802b-b523-e702bd8e403c" class="equation" data-notion-equation="\small\text{Test Station mCVT4k 130}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Test Station mCVT4k 130</span></span></span></span></span></span></div></figure><h3 id="4290ac5f-263d-8052-b150-e0f600588311" class="" dir="auto"><strong>Equipment</strong> for mCVT4k_130</h3><p id="4290ac5f-263d-80e3-abed-eb87dfd74a56" class="" dir="auto">The photo, “Test station picture mCVT_130,” shows two main areas “the chamber” on the left and the “test rack (Equipment Rack)” on the right. test rack holds the equipment needed to test the product, which is placed inside the chamber. Testing begins once the setup is complete. The list below identifies the equipment in the rack and chamber.</p><h3 id="42a0ac5f-263d-8021-a52b-edaee393af97" class="" dir="auto"><strong>Equipment in Test Rack</strong></h3><h4 id="42a0ac5f-263d-803c-b80c-e3660c5d8366" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">1) Terminal Server / Access Server cisco 2500 series</mark><br/></h4><figure id="42a0ac5f-263d-8077-a4a9-fc679089041d" class="image" data-notion-image="24511.png" dir="ltr"><a href="24511.png"><img style="width:413.9375px" src="24511.png"/></a></figure><figure id="42a0ac5f-263d-8054-930a-dd9c1847678a" class="equation" data-notion-equation="\small\text{Terminal Server Back Side}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Terminal Server Back Side</span></span></span></span></span></span></div></figure><p id="42a0ac5f-263d-80e6-8711-f30ae13b6f91" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it</span></strong><br/>It is a physical hardware device that connects serial ports (RS-232) to an Ethernet/IP network.<br/></p><p id="42a0ac5f-263d-80c6-91a6-fa63a8d36c1b" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose</span></strong><br/>Many routers, switches, firewalls, and industrial machines (like PLCs or sensors) have physical serial console ports for direct management. An access server uses an &quot;<strong>octal cable</strong>&quot; or multiple serial ports to plug into several devices at once, allowing engineers to connect to them remotely via <strong>SSH or Telnet</strong> over the network<br/></p><h4 id="42a0ac5f-263d-803e-90ff-eb771869d788" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">2) Cisco Catalyst 3560G</mark></h4><p id="42a0ac5f-263d-8001-963f-d88c086ddc09" class="" dir="auto"><br/></p><figure id="42a0ac5f-263d-807a-9855-fc1e6634ecdf" class="image" data-notion-image="switch.png" dir="ltr"><a href="switch.png"><img style="width:316.90625px" src="switch.png"/></a></figure><figure id="42a0ac5f-263d-80ca-bdd8-e313ada350e1" class="equation" data-notion-equation="\small\text{Cisco Catalyst 3560G Switch}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco Catalyst 3560G Switch</span></span></span></span></span></span></div></figure><p id="42a0ac5f-263d-8059-bc6a-edb6fcc1aef2" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it<br/></span></strong>A hardware device that connects multiple devices within a local area network (LAN) and forwards data packets only to their intended destination. Unlike a basic hub that broadcasts data to every port, a switch learns device addresses (such as MAC addresses) to direct traffic efficiently and reduce network congestion</p><p id="42a0ac5f-263d-801d-8b4a-d3c0d1ee972d" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">It connect </mark>Terminal Server, UCS, Server into the same local area network so then the test engineer can control command for each devices at one places</p><p id="42a0ac5f-263d-80f3-8204-e1d762f3d538" class="" dir="auto">
+</p><h4 id="42a0ac5f-263d-8059-a303-de41e2be17c7" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">3) Spirent SmartBits 600B (TeraMetrics 10G XENPAK Module)</mark></h4><figure id="42a0ac5f-263d-803c-b960-c02d17b52cb3" class="image" data-notion-image="smartBits.png" dir="ltr"><a href="smartBits.png"><img style="width:703.984375px" src="smartBits.png"/></a></figure><figure id="42a0ac5f-263d-8036-88bc-c9cf0f20aa3d" class="equation" data-notion-equation="\small\text{Spirent SmartBits 600B}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.79em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Spirent SmartBits 600B</span></span></span></span></span></span></div></figure><p id="42a0ac5f-263d-80b6-ae3a-fb8c84eeea08" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">A traffic generator and analyzer (a hardware, software, or cloud tool used to test and measure network or system performance). The </mark><em><mark class="highlight-default" data-notion-highlight="default"><strong>generator</strong></mark></em><mark class="highlight-default" data-notion-highlight="default"> creates and sends simulated data packets across a network, while the </mark><em><mark class="highlight-default" data-notion-highlight="default"><strong>analyzer</strong></mark></em><mark class="highlight-default" data-notion-highlight="default"> captures and measures how those packets behave.</mark><br/><br/><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">Send simulated data packets into test product and checks latency, packet loss and out-of-order packets</mark></p><p id="42a0ac5f-263d-80d2-ab08-d4d94593e5dd" class="" dir="auto">
+</p><h4 id="42a0ac5f-263d-80d4-9eb3-e420cdceb354" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">4) Rack Server 1U Eclipse</mark></h4><figure id="42a0ac5f-263d-8004-98e7-d972d54e7e6f" class="image" data-notion-image="RackServerEclipse.png" dir="ltr"><a href="RackServerEclipse.png"><img style="width:703.9375px" src="RackServerEclipse.png"/></a></figure><figure id="42a0ac5f-263d-800d-b340-ea9383155457" class="equation" data-notion-equation="\small\text{Rack Server 1U}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Rack Server 1U</span></span></span></span></span></span></div></figure><p id="42a0ac5f-263d-8090-9efd-c5e0be6489ab" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it</span></strong><strong> <br/>A computer server built to mount horizontally inside a standardized server rack)</strong>. Stacking multiple servers vertically saves floor space, centralizes cabling and power, and makes scaling IT hardware easier</p><p id="42a0ac5f-263d-803f-a860-f6039953d7ac" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">Control SmartBits 600B and accept local land</mark></p><p id="42a0ac5f-263d-800e-9711-e0110112f701" class="" dir="auto">
+</p><h4 id="42a0ac5f-263d-80f8-a1f7-f6d6fdb26b8e" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">5) Cisco UCS C22 M3</mark></h4><figure id="42a0ac5f-263d-8044-8f29-fd50b9289391" class="image" data-notion-image="Cisco_UCS_C22_M3.png" dir="ltr"><a href="Cisco_UCS_C22_M3.png"><img style="width:704px" src="Cisco_UCS_C22_M3.png"/></a></figure><figure id="42a0ac5f-263d-806a-9faf-fdb5e320bc0f" class="equation" data-notion-equation="\small\text{UCS C22 M3}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">UCS C22 M3</span></span></span></span></span></span></div></figure><p id="42a0ac5f-263d-8083-8203-d35c1d6bfea0" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it</span></strong><strong> <br/></strong><mark class="highlight-default" data-notion-highlight="default">A rack server provide by cisco call Cisco UCS C22 M3; is a compact, 1U (1RU) two-socket rack server designed for entry-level enterprise and small-to-medium business (SMB) workloads</mark></p><h4 id="42a0ac5f-263d-801f-98e7-cc183c85b984" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">6) Cisco UCS C220 M5</mark></h4><figure id="42a0ac5f-263d-80e7-b0a6-d1f7b059e3c7" class="image" data-notion-image="Cisco_UCS_C220_M5.png" dir="ltr"><a href="Cisco_UCS_C220_M5.png"><img style="width:617.875px" src="Cisco_UCS_C220_M5.png"/></a></figure><figure id="42a0ac5f-263d-8005-aca4-df8925a60dbe" class="equation" data-notion-equation="\small\text{UCS C220 M5}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">UCS C220 M5</span></span></span></span></span></span></div></figure><p id="42a0ac5f-263d-806c-ba3e-d46f9bc99f20" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it</span></strong><strong> <br/></strong><mark class="highlight-default" data-notion-highlight="default">A rack server provide by cisco call Cisco UCS C220 M5; is a 1-rack-unit (1RU), two-socket enterprise rack server built for storage- and I/O-intensive workloads</mark></p><p id="42a0ac5f-263d-8040-b1d5-c282f1904d05" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">Installed software test (Apollo)</mark></p><h4 id="42a0ac5f-263d-800e-b6fc-d563ef18793f" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">7) VIAVI ONT-602 CFP2-D</mark></h4><figure id="42a0ac5f-263d-80be-bf15-f7ac0f86624c" class="image" data-notion-image="VIAVI_ONT-602_CFP2-D.png" dir="ltr"><a href="VIAVI_ONT-602_CFP2-D.png"><img style="width:455.96875px" src="VIAVI_ONT-602_CFP2-D.png"/></a></figure><figure id="42a0ac5f-263d-8084-b0cc-e881a17da3fd" class="equation" data-notion-equation="\small\text{ONT-602 With CFP2-D Module}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">ONT-602 With CFP2-D Module</span></span></span></span></span></span></div></figure><p id="42a0ac5f-263d-8091-b9f3-d6a1aadcea9c" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it</span></strong><strong> <br/></strong><mark class="highlight-default" data-notion-highlight="default">An </mark><mark class="highlight-default" data-notion-highlight="default"><strong>Optical Network Tester (ONT)</strong></mark><mark class="highlight-default" data-notion-highlight="default"> is a specialized test and measurement instrument used to validate, benchmark, and troubleshoot high-speed fiber-optic networks and optical transceivers</mark></p><p id="42a0ac5f-263d-806f-9ffa-fc136a285db7" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><strong>Simulates Real-World Traffic:</strong> Acts like a massive network by generating 100 Gbps of simulated data traffic on two ports at once to see if the device under test (DUT) can keep up.</p><p id="42a0ac5f-263d-80ea-a07f-e4a95b09e594" class="" dir="auto">
+</p><h4 id="42a0ac5f-263d-8008-bb39-c13ccfc604fc" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">8) Cisco  C8300-2N2S-6T(Catalyst 8000 Edge Platforms)</mark></h4><figure id="42a0ac5f-263d-80cb-b5de-edd100ad5514" class="image" data-notion-image="ISR(1).png" dir="ltr"><a href="ISR(1).png"><img style="width:525.96875px" src="ISR(1).png"/></a></figure><figure id="42a0ac5f-263d-800e-a520-c5d0b1a926ed" class="equation" data-notion-equation="\small\text{ Cisco Catalyst 8000 Edge Platforms C8300-2N2S-6T}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord"> Cisco Catalyst 8000 Edge Platforms C8300-2N2S-6T</span></span></span></span></span></span></div></figure><p id="42a0ac5f-263d-8060-90a8-d337f2f8dd8a" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it<br/></span></strong><strong>A networking device that combines routing, security, WAN connectivity, and additional services (such as SD-WAN, VPN, firewall, wireless, or voice/compute depending on the model) into a single box</strong>. Most commonly associated with Cisco, ISRs sit at the network edge to connect branch offices or businesses to the internet, private data centers, and cloud services, <br/>ISR G2 (1900/2900/3900) → ISR 4000 (4300/4400) → Catalyst 8000 Edge Platforms (8200/8300)</p><p id="42a0ac5f-263d-80a9-a83b-f8cf92acca57" class="" dir="auto">
+</p><h4 id="42a0ac5f-263d-80c8-bb0e-fcd12a25f41a" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">9) VIAVI ONT-800 Series</mark></h4><figure id="42a0ac5f-263d-80eb-9532-cca5c60cf61b" class="image" data-notion-image="VIAVI_ONT-800_Series.png" dir="ltr"><a href="VIAVI_ONT-800_Series.png"><img style="width:329.984375px" src="VIAVI_ONT-800_Series.png"/></a></figure><p id="42a0ac5f-263d-80ac-bde5-c3be3a107651" class="" dir="auto"><br/><br/></p><figure id="42a0ac5f-263d-80a8-9fb0-d3fc33b7ea71" class="equation" data-notion-equation="\small\text{ONT-800 Series}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">ONT-800 Series</span></span></span></span></span></span></div></figure><p id="42a0ac5f-263d-80e3-9663-e94f5eb552a6" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it</span></strong><strong> <br/></strong>Modular Optical Network Test Platform is <strong>a flexible base unit or mainframe that houses interchangeable modules to test, measure, and certify fiber optic networks and optical components</strong>. Instead of carrying separate standalone instruments for every test, users swap in specific modules as needed.</p><p id="42a0ac5f-263d-808e-8e74-f70458385786" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><strong>Simulates Real-World Traffic:</strong> Acts like a massive network by generating 400 Gbps up to 800Gbps of simulated data traffic.<br/><br/></p><h3 id="42a0ac5f-263d-8020-9957-ca3b7030a258" class="" dir="auto"><strong>Equipment in Chamber</strong></h3><p id="42b0ac5f-263d-80e6-8cf7-ff0bf96521e8" class="" dir="auto">This station test <strong>Cisco NCS 4000 Series (Network Convergence System) </strong><mark class="highlight-default" data-notion-highlight="default">every equipment is setting base on </mark><strong><a href="https://www.cisco.com/c/en/us/td/docs/routers/ncs4000/16_slot/hig/guide/b-ncs4000-hig/ncs4016-chassis-overview.html">Hardware Installation Guide for Cisco NCS 4000 Series</a></strong></p><figure id="42b0ac5f-263d-809c-9bc7-eca539114c19" class="image" data-notion-image="IMG_2397.jpg" dir="ltr"><a href="IMG_2397.jpg"><img style="width:703.984375px" src="IMG_2397.jpg"/></a></figure><figure id="42b0ac5f-263d-80f6-9240-dfc9b9c7460b" class="equation" data-notion-equation="\small\text{Front View of Chamber mCVT4k 130}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Front View of Chamber mCVT4k 130</span></span></span></span></span></span></div></figure><figure id="42b0ac5f-263d-8085-9b6c-f11d0d0211d0" class="image" data-notion-image="Front_View_of_the_Cisco_NCS_4016_Chassis.png" dir="ltr"><a href="Front_View_of_the_Cisco_NCS_4016_Chassis.png"><img style="width:499.984375px" src="Front_View_of_the_Cisco_NCS_4016_Chassis.png"/></a></figure><figure id="42b0ac5f-263d-80fe-b205-cafc78eb2ea3" class="equation" data-notion-equation="\small\text{Front View of the Cisco NCS 4016 Chassis Diagram}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Front View of the Cisco NCS 4016 Chassis Diagram</span></span></span></span></span></span></div></figure><table id="42b0ac5f-263d-8058-9904-e134fcaa6c2d" class="simple-table" dir="ltr"><tbody><tr id="42b0ac5f-263d-8091-998f-f22e12334e2f" dir="ltr"><td id="?bm&gt;" class="" style="width:35.28125px">1</td><td id="&gt;}{w" class="" style="width:259px">Power trays</td><td id="hrN@" class="" style="width:35px">4</td><td id="kSY|" class="" style="width:270px">Fiber management areas</td></tr><tr id="42b0ac5f-263d-803b-886d-cf928139e503" dir="ltr"><td id="?bm&gt;" class="" style="width:35.28125px">2</td><td id="&gt;}{w" class="" style="width:259px">ECU/ECU2</td><td id="hrN@" class="" style="width:35px">5</td><td id="kSY|" class="" style="width:270px">Card cages</td></tr><tr id="42b0ac5f-263d-80ad-805b-d044751a1c74" dir="ltr"><td id="?bm&gt;" class="" style="width:35.28125px">3</td><td id="&gt;}{w" class="" style="width:259px">Fan trays</td><td id="hrN@" class="" style="width:35px">6</td><td id="kSY|" class="" style="width:270px">Air inlet</td></tr></tbody></table><p id="42b0ac5f-263d-807f-8858-e878d8bf4173" class="" dir="auto">The list below will showing each device in chassis</p><h4 id="42b0ac5f-263d-805c-a82c-cc9c996f96af" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">1) Cisco NCS 4000 Power System Unit</mark></h4><figure id="42b0ac5f-263d-801c-ad63-cd2f022a6562" class="image" data-notion-image="ACPower.png" dir="ltr"><a href="ACPower.png"><img style="width:518.96875px" src="ACPower.png"/></a></figure><p id="42b0ac5f-263d-8011-b423-df708e88c21b" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">A hardware component that converts raw electricity from a wall outlet or battery into stable, usable power for electronic devices</mark></p><p id="42b0ac5f-263d-80bd-8388-cabe0c10c7a8" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">take high-voltage alternating current (AC) from a wall outlet and convert it into low-voltage, steady direct current (DC) that internal computer or electronic parts can safely use</mark></p><h4 id="42b0ac5f-263d-8048-b23a-e05b7638ed5c" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">2) ECU (External Connection Unit)</mark></h4><figure id="42b0ac5f-263d-80b4-a64f-dfbc862497d7" class="image" data-notion-image="ECU.png" dir="ltr"><a href="ECU.png"><img style="width:703.96875px" src="ECU.png"/></a></figure><p id="42b0ac5f-263d-8082-9a27-f1c7bce2e969" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">The ECU, or External Connection Unit, is a panel at the top of the Cisco NCS 4016 chassis, sitting behind the craft panel (the black touchscreen unit) it is the chassis&#x27;s &quot;connection board&quot;: cables for management Ethernet, timing and synchronization signals, alarm inputs</mark></p><p id="42b0ac5f-263d-8075-a003-e5db2e8e4f37" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">provides the shelf&#x27;s electrical I/O connectivity to both the active and the standby </mark><mark class="highlight-default" data-notion-highlight="default"><strong>route processor(RP)</strong></mark><mark class="highlight-default" data-notion-highlight="default"> cards.</mark></p><p id="42b0ac5f-263d-8016-b295-fac8757433fc" class="" dir="auto">
+</p><h4 id="42b0ac5f-263d-80cd-b294-cb1f8123dc71" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">3) Universal line card converges Dense Wavelength-Division Multiplexing (DWDM)</mark></h4><figure id="42b0ac5f-263d-8089-9dc0-ec9b96cab00b" class="image" data-notion-image="linecard1.png" dir="ltr"><a href="linecard1.png"><img style="width:703.96875px" src="linecard1.png"/></a></figure><figure id="42b0ac5f-263d-8094-ae29-c80f93ea9bce" class="equation" data-notion-equation="\small\text{NCS 4000 400 Gbps DWDM/OTN/Packet Universal Line Card
+PID: NCS4k-4H-OPW-DC2 V07}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9em;vertical-align:-0.225em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">NCS 4000 400 Gbps DWDM/OTN/Packet Universal Line Card PID: NCS4k-4H-OPW-DC2 V07</span></span></span></span></span></span></div></figure><p id="42b0ac5f-263d-807f-89dc-c764b18e9ff9" class="" dir="auto">
+</p><h4 id="42b0ac5f-263d-8097-980d-f3003ab3d9e4" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">4) </mark><mark class="highlight-blue_background" data-notion-highlight="blue_background"><strong>Fabric line cards</strong></mark></h4><figure id="42b0ac5f-263d-80a4-8f98-fd2577cca77d" class="image" data-notion-image="FCcard2.png" dir="ltr"><a href="FCcard2.png"><img style="width:703.984375px" src="FCcard2.png"/></a></figure><figure id="42b0ac5f-263d-8041-8e0a-d1b03e09a3d1" class="equation" data-notion-equation="\small\text{PID: NCS4016-Fc2-M V07}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">PID: NCS4016-Fc2-M V07</span></span></span></span></span></span></div></figure><p id="42b0ac5f-263d-80dc-b5fb-ee053c354779" class="" dir="auto">
+</p><h4 id="42b0ac5f-263d-8002-9b85-ea7e4ce95c4d" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">5) Line Card</mark></h4><figure id="42b0ac5f-263d-8095-a861-fd5d3f068d35" class="image" data-notion-image="hyperlinecard.png" dir="ltr"><a href="hyperlinecard.png"><img style="width:419.96875px" src="hyperlinecard.png"/></a></figure><figure id="42b0ac5f-263d-8086-a5f8-c4bcdbb1aa08" class="equation" data-notion-equation="\small\text{PID: NCS4K-SH10T-0P-KS V07}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">PID: NCS4K-SH10T-0P-KS V07</span></span></span></span></span></span></div></figure><h4 id="4300ac5f-263d-8076-a73c-da459d454a6d" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">6) 24-Port Line Card</mark></h4><figure id="4300ac5f-263d-8006-bc4f-cb7cb7acb344" class="image" data-notion-image="NCS4K-24LR-O-S.png" dir="ltr"><a href="NCS4K-24LR-O-S.png"><img style="width:703.984375px" src="NCS4K-24LR-O-S.png"/></a></figure><figure id="4300ac5f-263d-80c2-816e-d00bea070371" class="equation" data-notion-equation="\small\text{PID: NCS4K-24LR-O-S}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">PID: NCS4K-24LR-O-S</span></span></span></span></span></span></div></figure><h2 id="4300ac5f-263d-8082-816e-fe432bab4b53" class="" dir="auto">mCVT2K 44 And 132 🔘</h2><figure id="4300ac5f-263d-80ae-a96f-f35f34d6d814" class="image" data-notion-image="IMG_2576.jpg" dir="ltr"><a href="IMG_2576.jpg"><img style="width:703.984375px" src="IMG_2576.jpg"/></a></figure><figure id="4300ac5f-263d-8075-b134-d4e006d35843" class="equation" data-notion-equation="\small\text{Test Station mCVT2K 44 And 132}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Test Station mCVT2K 44 And 132</span></span></span></span></span></span></div></figure><h3 id="4300ac5f-263d-8087-8069-cd9e063e8b9f" class="" dir="auto"><strong>Equipment in Test Rack</strong></h3><h4 id="4300ac5f-263d-8040-9dba-eb1da513e766" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">1) Cisco Catalyst 3750 Series</mark></h4><figure id="4300ac5f-263d-805e-ab90-e1ac7d1a10c4" class="image" data-notion-image="3750_series(1).png" dir="ltr"><a href="3750_series(1).png"><img style="width:703.9375px" src="3750_series(1).png"/></a></figure><figure id="4300ac5f-263d-802f-b9c6-fbdfa90a67e9" class="equation" data-notion-equation="\small\text{Cisco Catalyst 3750 Series POE-48 Switch}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco Catalyst 3750 Series POE-48 Switch</span></span></span></span></span></span></div></figure><h4 id="4300ac5f-263d-8004-961e-cb10692e4e6f" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">2) Cisco Catalyst 2960-X Series</mark></h4><figure id="4300ac5f-263d-8067-b870-e03d95b24cd1" class="image" data-notion-image="2960_series.png" dir="ltr"><a href="2960_series.png"><img style="width:703.9375px" src="2960_series.png"/></a></figure><figure id="4300ac5f-263d-800b-a87f-eaed1632571a" class="equation" data-notion-equation="\small\text{Cisco Catalyst 2960-X Series Switch}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco Catalyst 2960-X Series Switch</span></span></span></span></span></span></div></figure><h4 id="4300ac5f-263d-8026-8277-e0c083e6764e" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">3) Cisco 2901 K9</mark></h4><figure id="4300ac5f-263d-80f7-b19d-f42bd437aef8" class="image" data-notion-image="2901_k9(1).png" dir="ltr"><a href="2901_k9(1).png"><img style="width:633.9375px" src="2901_k9(1).png"/></a></figure><figure id="4300ac5f-263d-80b7-84f7-eca0c5d2b136" class="equation" data-notion-equation="\small\text{Cisco 2901/K9/1U Rack-Mountable Integrated Services Router (ISR G2)}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9em;vertical-align:-0.225em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco 2901/K9/1U Rack-Mountable Integrated Services Router (ISR G2)</span></span></span></span></span></span></div></figure><h4 id="4300ac5f-263d-80c5-a36d-d93632e0516d" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">4) Cisco UCS C220 M5</mark></h4><figure id="4300ac5f-263d-8032-9659-f681a45de3cb" class="image" data-notion-image="Cisco_UCS_C220_M5.png" dir="ltr"><a href="Cisco_UCS_C220_M5.png"><img style="width:617.875px" src="Cisco_UCS_C220_M5.png"/></a></figure><figure id="4300ac5f-263d-804e-8a02-dbd6a72814ba" class="equation" data-notion-equation="\small\text{Cisco UCS C220 M5 For 44 And 130}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco UCS C220 M5 For 44 And 130</span></span></span></span></span></span></div></figure><h4 id="4310ac5f-263d-80d3-b5e9-fe62ca1abe59" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">5) Power Cycling Box</mark></h4><figure id="4310ac5f-263d-801d-9743-ea867c24d664" class="image" data-notion-image="PowerCycing.png" dir="ltr"><a href="PowerCycing.png"><img style="width:703.953125px" src="PowerCycing.png"/></a></figure><figure id="4310ac5f-263d-80c5-9905-c6fd14982991" class="equation" data-notion-equation="\small\text{Power Cycling Box/Multimek/Cyber Switching}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9em;vertical-align:-0.225em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Power Cycling Box/Multimek/Cyber Switching</span></span></span></span></span></span></div></figure><p id="4310ac5f-263d-8074-b582-cc17a0a89e55" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it<br/></span></strong><strong>A</strong> <strong>specialized industrial power cycling / burn-in test system</strong> manufactured by Multimek Inc. And Cyber Switching., designed for automated reliability and stress testing of electronic components, power supplies, or assemblies<br/><br/></p><h4 id="4310ac5f-263d-80e2-9d66-c1879cfba6b1" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">6) Cisco 2811</mark></h4><figure id="4310ac5f-263d-8083-bd8d-e574b1431988" class="image" data-notion-image="Cisco2811.png" dir="ltr"><a href="Cisco2811.png"><img style="width:665.984375px" src="Cisco2811.png"/></a></figure><figure id="4310ac5f-263d-8032-a74d-f8d7f952a216" class="equation" data-notion-equation="\small\text{Cisco 2811 Integrated Services Router (CISCO2811)}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9em;vertical-align:-0.225em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco 2811 Integrated Services Router (CISCO2811)</span></span></span></span></span></span></div></figure><h4 id="4310ac5f-263d-80fb-94ac-ede1c46017e6" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">7) KeySight N6702C</mark></h4><figure id="4310ac5f-263d-80b1-ad43-e4472fd13c97" class="image" data-notion-image="N6702C.png" dir="ltr"><a href="N6702C.png"><img style="width:703.875px" src="N6702C.png"/></a></figure><figure id="4310ac5f-263d-8069-9a6d-c98cfb2a88ce" class="equation" data-notion-equation="\small\text{MPS Mainframe KeySight N6702C}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">MPS Mainframe KeySight N6702C</span></span></span></span></span></span></div></figure><p id="4310ac5f-263d-8012-8c51-c04c8a177a32" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it<br/></span></strong><strong>A Modular Power System mainframe </strong>a rack-mountable or benchtop chassis used in electronics testing that holds interchangeable DC power supply or electronic load modules.</p><p id="4310ac5f-263d-8026-a7ce-d5d4e5247606" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong>Instead of buying a single fixed power supply, engineers slot different modules into an MPS mainframe to build a custom multi-channel test setup<br/><br/></p><h3 id="4310ac5f-263d-80d3-a4ea-e8ddadce8b17" class="" dir="auto"><strong>Equipment in Chamber</strong></h3><p id="4310ac5f-263d-807a-acef-c73e4f8cda04" class="" dir="auto">This station test <strong>Cisco NCS 2000 Series (Network Convergence System) </strong><mark class="highlight-default" data-notion-highlight="default">every equipment is setting base on </mark><strong><a href="https://www.cisco.com/c/en/us/products/collateral/optical-networking/network-convergence-system-2000-series/data_sheet_c78-729221.html?dtid=osscdc000283&amp;linkclickid=srch">Cisco Network Convergence System 2000 Series Data Sheet</a></strong></p><figure id="4310ac5f-263d-8061-aa0a-f645047d81d6" class="image" data-notion-image="IMG_2581.jpg" dir="ltr"><a href="IMG_2581.jpg"><img style="width:703.984375px" src="IMG_2581.jpg"/></a></figure><figure id="4310ac5f-263d-80d5-b626-e6cded2c9d64" class="equation" data-notion-equation="\small\text{Front View of Chamber mCVT2K 44 And 132}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Front View of Chamber mCVT2K 44 And 132</span></span></span></span></span></span></div></figure><figure id="4310ac5f-263d-80c8-9890-f575ea13cefd" class="image" data-notion-image="Ncs2006Blank.png" dir="ltr"><a href="Ncs2006Blank.png"><img style="width:703.984375px" src="Ncs2006Blank.png"/></a></figure><figure id="4310ac5f-263d-804c-8918-ee151f21f4c2" class="equation" data-notion-equation="\small\text{Front View of the Cisco NCS 2006 Chassis}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Front View of the Cisco NCS 2006 Chassis</span></span></span></span></span></span></div></figure><figure id="4310ac5f-263d-8017-83b0-f5118e358aa1" class="image" data-notion-image="Ncs2006Diagram.png" dir="ltr"><a href="Ncs2006Diagram.png"><img style="width:509.96875px" src="Ncs2006Diagram.png"/></a></figure><figure id="4310ac5f-263d-807b-8fa6-ce31856db82b" class="equation" data-notion-equation="\small\text{Front View of the Cisco NCS 2006 Chassis Diagram}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Front View of the Cisco NCS 2006 Chassis Diagram</span></span></span></span></span></span></div></figure><p id="4310ac5f-263d-80cd-8754-c7e5c7df09f1" class="" dir="auto">The list below will showing each device in chassis</p><h4 id="4310ac5f-263d-808f-ad2a-c810169c60cb" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">1) Transport Node Controller (NCS2K-TNCS-2O-K9 OR TNCS-2O)</mark></h4><figure id="4310ac5f-263d-80c1-8728-d7b603817214" class="image" data-notion-image="NCS2K-TNCS-2O-K9(1).png" dir="ltr"><a href="NCS2K-TNCS-2O-K9(1).png"><img style="width:268.96875px" src="NCS2K-TNCS-2O-K9(1).png"/></a></figure><figure id="4310ac5f-263d-80da-8337-e0e468840b9d" class="equation" data-notion-equation="\small\text{NCS2K-TNCS-2O-K9}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">NCS2K-TNCS-2O-K9</span></span></span></span></span></span></div></figure><h4 id="4310ac5f-263d-8039-8a38-d3eb00f68502" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">2) Line Card (15454-M-10X10G-LC)</mark></h4><figure id="4310ac5f-263d-80e3-9f5a-c1961eb26caf" class="image" data-notion-image="15454-M-10X10G-LC.png" dir="ltr"><a href="15454-M-10X10G-LC.png"><img style="width:365.984375px" src="15454-M-10X10G-LC.png"/></a></figure><figure id="4310ac5f-263d-80f6-bf6e-f47f18dcf011" class="equation" data-notion-equation="\small\text{15454-M-10X10G-LC}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">15454-M-10X10G-LC</span></span></span></span></span></span></div></figure><h4 id="4310ac5f-263d-8076-b342-c9df3343e0d5" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">3) Blank Filler Card (</mark><mark class="highlight-blue_background" data-notion-highlight="blue_background"><strong>15454-M-FILLER=)</strong></mark></h4><figure id="4310ac5f-263d-80e1-914a-cf622e9105e3" class="image" data-notion-image="15454-M-FILLER.png" dir="ltr"><a href="15454-M-FILLER.png"><img style="width:613.984375px" src="15454-M-FILLER.png"/></a></figure><figure id="4310ac5f-263d-806f-a788-c294213139c7" class="equation" data-notion-equation="\small\text{15454-M-FILLER=}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">15454-M-FILLER=</span></span></span></span></span></span></div></figure><h4 id="4310ac5f-263d-808a-bc98-c8e0549c18e3" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">4) TNC (NCS2K-TNCS-K9)</mark></h4><figure id="4310ac5f-263d-80c9-aefb-d9a566f02975" class="image" data-notion-image="NCS2K-TNCS-2O-K9.jpeg" dir="ltr"><a href="NCS2K-TNCS-2O-K9.jpeg"><img style="width:560.96875px" src="NCS2K-TNCS-2O-K9.jpeg"/></a></figure><figure id="4310ac5f-263d-80b5-8190-cc465bb013d4" class="equation" data-notion-equation="\small\text{NCS2K-TNCS-K9}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">NCS2K-TNCS-K9</span></span></span></span></span></span></div></figure><h4 id="4310ac5f-263d-80db-b7df-c8298fa969d0" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">5) Shelf Virtualization Orchestrator (SVO) (NCS2K-SVO-K9)</mark></h4><figure id="4310ac5f-263d-8025-bf14-efd308cb133b" class="image" data-notion-image="NCS2K-SVO-K9.png" dir="ltr"><a href="NCS2K-SVO-K9.png"><img style="width:281.984375px" src="NCS2K-SVO-K9.png"/></a></figure><figure id="4310ac5f-263d-800c-8c98-f1cc078ce18b" class="equation" data-notion-equation="\small\text{Line Card NCS2K-SVO-K9}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Line Card NCS2K-SVO-K9</span></span></span></span></span></span></div></figure><p id="4310ac5f-263d-808e-ab00-c87d212eb774" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it<br/></span></strong><strong>SVO</strong> stands for <strong>Shelf Virtualization Orchestrator</strong>, a node-level software and two-slot line card (<mark class="highlight-default" data-notion-highlight="default">NCS2K-SVO-K9=</mark>) for <strong><a href="https://www.cisco.com/c/en/us/products/collateral/optical-networking/network-convergence-system-2000-series/datasheet-c78-743433.html">Cisco NCS 2000</a></strong> optical networking chassis that virtualizes and aggregates multi-shelf optical nodes to improve scalability and management.<br/><br/><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><strong>Automated orchestration &amp; planning:</strong> Integrating optical sites with network automation tools and planning placement with Cisco Optical Network Planner. <br/>It runs as a Docker-based software application on an <strong>SVO Line Card</strong> (such as <mark class="highlight-default" data-notion-highlight="default">NCS2K-SVO-K9</mark>)<br/></p><h4 id="4320ac5f-263d-80b5-80dc-f2d84a78ebe9" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">6) TNC (154554-M-TNCE-K9)</mark></h4><figure id="4320ac5f-263d-80de-867d-ce1be4171265" class="image" data-notion-image="15454-M-TNCE-K9.png" dir="ltr"><a href="15454-M-TNCE-K9.png"><img style="width:703.984375px" src="15454-M-TNCE-K9.png"/></a></figure><figure id="4320ac5f-263d-802a-8045-d058faa2f340" class="equation" data-notion-equation="\small\text{154554-M-TNCE-K9}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">154554-M-TNCE-K9</span></span></span></span></span></span></div></figure><h4 id="4320ac5f-263d-80de-862a-f857f941138b" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">7) Line Card (NCS2K-400G-XP=)</mark></h4><figure id="4320ac5f-263d-8002-a0a1-ebbb68e34bf3" class="image" data-notion-image="NCS2K-400G-XP.png" dir="ltr"><a href="NCS2K-400G-XP.png"><img style="width:443.984375px" src="NCS2K-400G-XP.png"/></a></figure><figure id="4320ac5f-263d-809c-9ab9-c1f74ae85614" class="equation" data-notion-equation="\small\text{NCS2K-400G-XP=}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">NCS2K-400G-XP=</span></span></span></span></span></span></div></figure><h2 id="4330ac5f-263d-80c5-a463-fba230e80b91" class="" dir="auto">mCVT1K 89 🔘</h2><figure id="4330ac5f-263d-80b0-9ba6-d5daf1b7dbaf" class="image" data-notion-image="IMG_2431.jpg" dir="ltr"><a href="IMG_2431.jpg"><img style="width:703.984375px" src="IMG_2431.jpg"/></a></figure><figure id="4330ac5f-263d-8011-b701-e9c20fc9f26e" class="equation" data-notion-equation="\small\text{Test Station mCVT1K 89}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Test Station mCVT1K 89</span></span></span></span></span></span></div></figure><h3 id="4330ac5f-263d-8034-9ac8-e046080ba190" class="" dir="auto"><strong>Equipment in Test Rack</strong></h3><h4 id="4360ac5f-263d-80d0-85c6-f3e51157a715" class="" dir="auto">1) <mark class="highlight-blue_background" data-notion-highlight="blue_background">Cisco Catalyst 2960-X Series</mark></h4><figure id="4360ac5f-263d-80e3-b04f-ceff26f7f065" class="image" data-notion-image="2960_series.png" dir="ltr"><a href="2960_series.png"><img style="width:703.9375px" src="2960_series.png"/></a></figure><figure id="4360ac5f-263d-807a-b902-dd4c0059a597" class="equation" data-notion-equation="\small\text{Cisco Catalyst 2960-X Series Switch}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco Catalyst 2960-X Series Switch</span></span></span></span></span></span></div></figure><h4 id="4360ac5f-263d-803e-99b1-edc3eeb6365d" class="" dir="auto">2) <mark class="highlight-blue_background" data-notion-highlight="blue_background">Cisco UCS C22 M3</mark></h4><figure id="4360ac5f-263d-8052-97f9-da1538bf18c2" class="image" data-notion-image="Cisco_UCS_C22_M3.png" dir="ltr"><a href="Cisco_UCS_C22_M3.png"><img style="width:704px" src="Cisco_UCS_C22_M3.png"/></a></figure><figure id="4360ac5f-263d-805f-8507-c74a8c20f4a9" class="equation" data-notion-equation="\small\text{UCS C22 M3}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">UCS C22 M3</span></span></span></span></span></span></div></figure><h4 id="4360ac5f-263d-8042-b9d0-c714a2f22ed8" class="" dir="auto">3) <mark class="highlight-blue_background" data-notion-highlight="blue_background">Cisco UCS C220 M5</mark></h4><figure id="4360ac5f-263d-803f-9529-ddaeed3d0c65" class="image" data-notion-image="Cisco_UCS_C220_M5.png" dir="ltr"><a href="Cisco_UCS_C220_M5.png"><img style="width:617.875px" src="Cisco_UCS_C220_M5.png"/></a></figure><figure id="4360ac5f-263d-805b-ba13-d2fda04fbde9" class="equation" data-notion-equation="\small\text{UCS C220 M5}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">UCS C220 M5</span></span></span></span></span></span></div></figure><h4 id="4360ac5f-263d-80fb-a432-fea093303346" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">4) Rack Server 1U Eclipse</mark></h4><figure id="4360ac5f-263d-80b0-aac6-d28cb995c400" class="image" data-notion-image="image.png" dir="ltr"><a href="image.png"><img style="width:703.9375px" src="image.png"/></a></figure><figure id="4360ac5f-263d-8026-b300-ed30c05ecd75" class="equation" data-notion-equation="\small\text{Rack Server 1U}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Rack Server 1U</span></span></span></span></span></span></div></figure><h4 id="4360ac5f-263d-80aa-a360-e6714ace2b64" class="" dir="auto">5) VIAVI ONT-602 CFP2-D</h4><figure id="4360ac5f-263d-805b-a3ee-e8585a6f802e" class="image" data-notion-image="VIAVI_ONT-602_CFP2-D.png" dir="ltr"><a href="VIAVI_ONT-602_CFP2-D.png"><img style="width:455.96875px" src="VIAVI_ONT-602_CFP2-D.png"/></a></figure><figure id="4360ac5f-263d-8021-bf66-e63c1b91f586" class="equation" data-notion-equation="\small\text{ONT-602 With CFP2-D Module}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">ONT-602 With CFP2-D Module</span></span></span></span></span></span></div></figure><h4 id="4370ac5f-263d-802f-bc88-e95da057b8f8" class="" dir="auto">6) <strong>Server Technology</strong> rackmount intelligent power distribution unit (PDU)</h4><figure id="4370ac5f-263d-807e-b972-c460b8fc05f4" class="image" data-notion-image="serverTechnology.png" dir="ltr"><a href="serverTechnology.png"><img style="width:703.953125px" src="serverTechnology.png"/></a></figure><figure id="4370ac5f-263d-8040-9077-d55c77f20836" class="equation" data-notion-equation="\small\text{Server Technology PDU}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Server Technology PDU</span></span></span></span></span></span></div></figure><h4 id="4370ac5f-263d-80a4-bee0-e01bd7ac5bb4" class="" dir="auto">7) Elektronika SM 100 AR75</h4><figure id="4370ac5f-263d-8058-83d1-da530acd17f5" class="image" data-notion-image="ElektronikaSM100AR75.png" dir="ltr"><a href="ElektronikaSM100AR75.png"><img style="width:703.9375px" src="ElektronikaSM100AR75.png"/></a></figure><figure id="4370ac5f-263d-80cf-ae74-da3ad3d816ba" class="equation" data-notion-equation="\small\text{Elektronika SM 100 AR75}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Elektronika SM 100 AR75</span></span></span></span></span></span></div></figure><p id="4370ac5f-263d-80f4-a2ec-c1ba63e40bb4" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it</span></strong><br/>A <strong>3,300W programmable, autoranging DC power supply</strong> designed for lab and industrial testing</p><p id="4370ac5f-263d-80af-8f68-c36df9e85b43" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">Automated test equipment (ATE) and lab bench testing</mark></p><p id="4370ac5f-263d-807b-a16c-c27bbdca196f" class="" dir="auto">
+</p><h4 id="4370ac5f-263d-80e6-a2e8-c744ecc01c64" class="" dir="auto">8) Spirent SPT N4U</h4><figure id="4370ac5f-263d-80eb-a3c4-da0273b6186f" class="image" data-notion-image="SPTN4U.jpg" dir="ltr"><a href="SPTN4U.jpg"><img style="width:703.953125px" src="SPTN4U.jpg"/></a></figure><figure id="4370ac5f-263d-8064-ae23-f40e23c29ade" class="equation" data-notion-equation="\small\text{Spirent SPT N4U}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.79em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Spirent SPT N4U</span></span></span></span></span></span></div></figure><p id="4370ac5f-263d-80b2-ae33-ea3a937ad238" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it</span></strong><br/>The <strong>Spirent SPT-N4U</strong> (also seen under VIAVI TestCenter) is <strong>a compact, 4RU modular network test chassis used to generate, capture, and analyze high-speed network traffic</strong>. It gives engineers a smaller, portable alternative to large mainframes while still supporting high-density test modules.</p><p id="4370ac5f-263d-80da-8e3c-ee63c1b27134" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><strong>Performance &amp; scale testing:</strong> Simulating heavy Layer 2–4 traffic to benchmark switches, routers, and data center/cloud links.</p><h4 id="4360ac5f-263d-804f-81f0-f650b80de6ec" class="" dir="auto">9) <mark class="highlight-blue_background" data-notion-highlight="blue_background">Power Cycling Box</mark></h4><figure id="4360ac5f-263d-80de-8f06-f10611f7f4dd" class="image" data-notion-image="Pbox.png" dir="ltr"><a href="Pbox.png"><img style="width:703.953125px" src="Pbox.png"/></a></figure><figure id="4370ac5f-263d-805f-a875-cab63b0c28d9" class="equation" data-notion-equation="\small\text{Power Cycling Box/Multimek/Cyber Switching}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9em;vertical-align:-0.225em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Power Cycling Box/Multimek/Cyber Switching</span></span></span></span></span></span></div></figure><h4 id="4370ac5f-263d-809b-9b2d-c2936b041cf5" class="" dir="auto">10) Cisco 2901 K9</h4><figure id="4370ac5f-263d-80bb-af72-f13097f0198b" class="image" data-notion-image="2901_k9(1).png" dir="ltr"><a href="2901_k9(1).png"><img style="width:633.9375px" src="2901_k9(1).png"/></a></figure><figure id="4370ac5f-263d-808c-913c-d9e168cbe68d" class="equation" data-notion-equation="\small\text{Cisco 2901/K9/1U Rack-Mountable Integrated Services Router (ISR G2)}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9em;vertical-align:-0.225em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco 2901/K9/1U Rack-Mountable Integrated Services Router (ISR G2)</span></span></span></span></span></span></div></figure><h4 id="4370ac5f-263d-803b-a9df-f791896696b1" class="" dir="auto">11) Cisco C8300-2N2S-6T(Catalyst 8000 Edge Platforms)</h4><figure id="4370ac5f-263d-80b6-8783-fb629d5455af" class="image" data-notion-image="image%201.png" dir="ltr"><a href="image%201.png"><img style="width:525.96875px" src="image%201.png"/></a></figure><figure id="4370ac5f-263d-8085-849f-c40b6147e885" class="equation" data-notion-equation="\small\text{ Cisco Catalyst 8000 Edge Platforms C8300-2N2S-6T}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord"> Cisco Catalyst 8000 Edge Platforms C8300-2N2S-6T</span></span></span></span></span></span></div></figure><h4 id="4370ac5f-263d-8022-8139-d7684ffa1a9a" class="" dir="auto">12) Sorensen DCS60-20E</h4><figure id="4370ac5f-263d-8004-a144-d9bb4bf51fd5" class="image" data-notion-image="Sorensen.png" dir="ltr"><a href="Sorensen.png"><img style="width:703.9375px" src="Sorensen.png"/></a></figure><figure id="4370ac5f-263d-803b-b3b8-ea46b27fe461" class="equation" data-notion-equation="\small\text{ Sorensen DCS60-20E}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord"> Sorensen DCS60-20E</span></span></span></span></span></span></div></figure><p id="4370ac5f-263d-80e1-bb7b-ce1d7c368fd8" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">Sorensen DCS60-20E (by AMETEK Programmable Power) is a 1.2 kW programmable switching DC power supply rated at 0–60 Vdc and 0–20 A in a low-profile 1U rackmount chassis</mark></p><p id="4370ac5f-263d-80d5-afa6-feffe8ba4e03" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><mark class="highlight-default" data-notion-highlight="default">Automated test/burn-in, telecommunications and electronics testing, process control, and lab R&amp;D.</mark></p><p id="4370ac5f-263d-8005-be65-c97d0febff3b" class="" dir="auto">
+</p><h4 id="4370ac5f-263d-80be-8086-d382686252a6" class="" dir="auto">13) Spirent SmartBits 6000C</h4><figure id="4370ac5f-263d-808c-87b7-d13bff92c46b" class="image" data-notion-image="Spirent-6000C-12-Card-Smartbits-Chassis.jpg" dir="ltr"><a href="Spirent-6000C-12-Card-Smartbits-Chassis.jpg"><img style="width:258.96875px" src="Spirent-6000C-12-Card-Smartbits-Chassis.jpg"/></a></figure><figure id="4370ac5f-263d-8036-b5c3-d233fd240ad5" class="equation" data-notion-equation="\small\text{SmartBits 6000C}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">SmartBits 6000C</span></span></span></span></span></span></div></figure><p id="4370ac5f-263d-8032-9699-d74e22a4f323" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it<br/></span></strong>The <strong>Spirent SmartBits 6000C (SMB-6000C)</strong> is a <strong>12-slot modular chassis built for high-density network performance testing and traffic generation</strong>. Network equipment manufacturers, telcos, ISPs, and labs use it to test switches, routers, and optical or storage networking gear at scale</p><p id="4370ac5f-263d-80c1-9377-d5b75fad33b9" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose<br/></span></strong><strong>Lab Benchmarking:</strong> Measures throughput, latency, and packet behavior across routers, switches, and other network devices.</p><h3 id="4390ac5f-263d-80e7-9467-d329a10a5a99" class="" dir="auto"><strong>Equipment in Chamber</strong></h3><p id="4390ac5f-263d-80ae-a3ae-f54cf525bcbe" class="" dir="auto">This station test <strong>Cisco NCS 1000 Series (Network Convergence System) </strong><mark class="highlight-default" data-notion-highlight="default">every equipment is setting base on </mark><a href="https://www.cisco.com/site/us/en/products/networking/optical-networking/network-convergence-system-1000-series/index.html">Cisco Network Convergence System 1000 Series Data Sheet</a> (<a href="https://www.cisco.com/c/en/us/products/collateral/optical-networking/network-convergence-system-1000-series/datasheet-c78-738782.html">NCS 1001</a>, <a href="https://www.cisco.com/c/en/us/products/collateral/optical-networking/network-convergence-system-1000-series/datasheet-c78-740368.html">NCS 1004</a>)</p><figure id="4390ac5f-263d-8031-9062-d15e47ddc7e3" class="image" data-notion-image="IMG_2430.jpg" dir="ltr"><a href="IMG_2430.jpg"><img style="width:703.984375px" src="IMG_2430.jpg"/></a></figure><div id="4390ac5f-263d-80be-aed6-c4fdfe606aaa" class="column-list" data-notion-column-list="" dir="auto"><div id="4390ac5f-263d-8048-bd4b-dc0ffacd4946" style="width:93.75%" class="column" data-notion-column-ratio="0.9375" dir="auto"><figure id="4390ac5f-263d-800e-9351-e7b8e1345347" class="equation" data-notion-equation="\small\text{Front View of Chamber mCVT1K 89}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Front View of Chamber mCVT1K 89</span></span></span></span></span></span></div></figure><figure id="4390ac5f-263d-8069-88d4-c21269fc85cf" class="image" data-notion-image="NCS1001.png" dir="ltr"><a href="NCS1001.png"><img style="width:615.8229370117188px" src="NCS1001.png"/></a></figure><figure id="4390ac5f-263d-8058-adad-c94419c6a1f5" class="equation" data-notion-equation="\small\text{NCS 1001}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">NCS 1001</span></span></span></span></span></span></div></figure><figure id="4390ac5f-263d-8015-b61c-e21c540ad515" class="image" data-notion-image="NCS1004.png" dir="ltr"><a href="NCS1004.png"><img style="width:615.84375px" src="NCS1004.png"/></a></figure><figure id="4390ac5f-263d-808a-a9b9-d3019ee5172b" class="equation" data-notion-equation="\small\text{NCS 1004}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">NCS 1004</span></span></span></span></span></span></div></figure></div><div id="4390ac5f-263d-8056-aa46-f7abaad925a1" style="width:6.25%" class="column" data-notion-column-ratio="0.0625" dir="auto"><p id="4390ac5f-263d-8042-84c7-fa2e0c8730fa" class="" dir="auto"><br/><br/></p></div></div><h2 id="4460ac5f-263d-8026-8d3e-c47986538ac2" class="" dir="auto">mCVT2K 131 🔘</h2><figure id="4460ac5f-263d-80fb-a571-c020aff13952" class="image" data-notion-image="IMG_2414.jpg" dir="ltr"><a href="IMG_2414.jpg"><img style="width:703.984375px" src="IMG_2414.jpg"/></a></figure><figure id="4460ac5f-263d-8033-b136-e494ba624ff8" class="equation" data-notion-equation="\small\text{Test Station mCVT2K 131}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Test Station mCVT2K 131</span></span></span></span></span></span></div></figure><h3 id="4460ac5f-263d-801a-a69b-c6d7af1b6485" class="" dir="auto"><strong>Equipment in Test Rack</strong></h3><h4 id="4460ac5f-263d-80c8-8ba1-dd7666a4d279" class="" dir="auto">1) Cisco Catalyst 3750</h4><figure id="4460ac5f-263d-80d7-9632-cde412ba1e96" class="image" data-notion-image="3750_series.png" dir="ltr"><a href="3750_series.png"><img style="width:673.953125px" src="3750_series.png"/></a></figure><figure id="4460ac5f-263d-805e-bf28-f19787c3778d" class="equation" data-notion-equation="\small\text{Cisco - WS-C3750G-24T-E - Catalyst 3750 Switch}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco - WS-C3750G-24T-E - Catalyst 3750 Switch</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-80ed-8ec1-e6a80cf502ab" class="" dir="auto">2) Cisco UCS C22 M3</h4><figure id="4460ac5f-263d-80de-b7b1-d9edc052c3c0" class="image" data-notion-image="UCS_220_M3.png" dir="ltr"><a href="UCS_220_M3.png"><img style="width:703.890625px" src="UCS_220_M3.png"/></a></figure><figure id="4460ac5f-263d-8001-a9f9-d3f966419e9e" class="equation" data-notion-equation="\small\text{UCS C22 M3 Rear}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">UCS C22 M3 Rear</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-80c6-85b8-ec631bb91f20" class="" dir="auto">3) <strong>Cisco UCS C220</strong></h4><figure id="4460ac5f-263d-8083-b9d8-e0fb45341e4c" class="image" data-notion-image="ucs_c220_m4s.png" dir="ltr"><a href="ucs_c220_m4s.png"><img style="width:703.984375px" src="ucs_c220_m4s.png"/></a></figure><figure id="4460ac5f-263d-8076-8fff-d75000a9ad04" class="equation" data-notion-equation="\small\text{Cisco UCS C220 M4S}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco UCS C220 M4S</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-807d-926f-f65d52ec5d4b" class="" dir="auto">4) <strong>Cisco UCS C220 M5</strong></h4><figure id="4460ac5f-263d-80b6-8382-e1abaacb37f8" class="image" data-notion-image="ucs_c220_m5.png" dir="ltr"><a href="ucs_c220_m5.png"><img style="width:612.828125px" src="ucs_c220_m5.png"/></a></figure><figure id="4460ac5f-263d-8005-9106-d90f61398316" class="equation" data-notion-equation="\small\text{Cisco UCS C220 M5 - 8x SFF Server}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.615em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco UCS C220 M5 - 8x SFF Server</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-80fa-94d0-dd783431e51a" class="" dir="auto">5) Power Cycing Box</h4><figure id="4460ac5f-263d-8070-adab-cc37f3229b54" class="image" data-notion-image="power.png" dir="ltr"><a href="power.png"><img style="width:703.96875px" src="power.png"/></a></figure><figure id="4460ac5f-263d-80dd-8e75-cb47811c7a8b" class="equation" data-notion-equation="\small\text{Cyber Switching Switch - CS4-240NO-20 And }" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cyber Switching Switch - CS4-240NO-20 And </span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-80b3-a7c5-eebc1390808f" class="" dir="auto">6) Cisco 2901 K9</h4><figure id="4460ac5f-263d-80c9-b870-ce051110536d" class="image" data-notion-image="2901_k9(1).png" dir="ltr"><a href="2901_k9(1).png"><img style="width:633.9375px" src="2901_k9(1).png"/></a></figure><figure id="4460ac5f-263d-80c0-9ff4-ea588e8dd104" class="equation" data-notion-equation="\small\text{Cisco 2901/K9/1U Rack-Mountable Integrated Services Router (ISR G2)}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9em;vertical-align:-0.225em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco 2901/K9/1U Rack-Mountable Integrated Services Router (ISR G2)</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-809a-a524-c46850fadfe0" class="" dir="auto">7) Cisco 2811</h4><figure id="4460ac5f-263d-8011-a8a7-c655c38ef999" class="image" data-notion-image="Cisco2811.png" dir="ltr"><a href="Cisco2811.png"><img style="width:665.984375px" src="Cisco2811.png"/></a></figure><figure id="4460ac5f-263d-8094-928e-e2ba19f2c6a6" class="equation" data-notion-equation="\small\text{Cisco 2811 Integrated Services Router (CISCO2811)}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9em;vertical-align:-0.225em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco 2811 Integrated Services Router (CISCO2811)</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-80e4-913b-f0434f738e94" class="" dir="auto">8) Spirent SPT N4U</h4><figure id="4460ac5f-263d-8035-80c6-d700b2af4530" class="image" data-notion-image="SPTN4U.jpg" dir="ltr"><a href="SPTN4U.jpg"><img style="width:703.953125px" src="SPTN4U.jpg"/></a></figure><figure id="4460ac5f-263d-802c-a02e-e93f006133b0" class="equation" data-notion-equation="\small\text{Spirent SPT N4U}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.79em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Spirent SPT N4U</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-808e-9d2e-ea61797f7cfd" class="" dir="auto">9) Fiber Lab 3200</h4><figure id="4460ac5f-263d-807b-a612-c4242c6754f4" class="image" data-notion-image="fiberlab_3200.png" dir="ltr"><a href="fiberlab_3200.png"><img style="width:365.984375px" src="fiberlab_3200.png"/></a></figure><figure id="4460ac5f-263d-8009-9aa0-d45d538d915b" class="equation" data-notion-equation="\small\text{M2 Optics, Inc. Fiber Lab 3200}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">M2 Optics, Inc. Fiber Lab 3200</span></span></span></span></span></span></div></figure><p id="4460ac5f-263d-80bd-9606-ed3209d9d512" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">What is it<br/></span></strong><mark class="highlight-default" data-notion-highlight="default"><strong>A</strong></mark><strong> rack-mountable optical fiber network and latency simulator</strong> ( housed in a 19-inch, 6RU chassis) that holds custom spools of fiber to mimic real-world link distance, delay, and span characteristics in a lab.</p><p id="4460ac5f-263d-802a-a3c3-df541892e290" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Purpose</span></strong></p><ul id="4460ac5f-263d-80e8-8c6b-cd1716ccf89e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Latency &amp; delay testing:</strong> Introducing repeatable propagation delay (in µs/ms/ns) without deploying outdoor spans.</li></ul><ul id="4460ac5f-263d-804b-9b22-effc2ec31ab8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Long-haul / optical link emulation:</strong> Checking attenuation, chromatic dispersion (CD), and polarization mode dispersion (PMD) beyond basic OTDR traces.</li></ul><ul id="4460ac5f-263d-80d5-89b9-d3e688e718fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Equipment &amp; transceiver validation:</strong> Qualifying optical gear, timing protocols, or storage/DC interconnects before field rollout.</li></ul><ul id="4460ac5f-263d-80c6-a168-f354a1e557c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Training &amp; demos:</strong> Giving techs a protected, repeatable fiber setup instead of loose bare reels.</li></ul><p id="4460ac5f-263d-8096-ba85-d0b0b58b5a2f" class="" dir="auto">
+</p><h3 id="4460ac5f-263d-80fd-9b4e-d2dd8b6aa61f" class="" dir="auto"><strong>Equipment in Chamber</strong></h3><p id="4460ac5f-263d-80d0-a0d5-d364576607f4" class="" dir="auto">This station test <strong>Cisco ONS 1545 M6 (Optical Networking System) </strong><mark class="highlight-default" data-notion-highlight="default">every equipment is setting base on </mark><strong><a href="https://www.cisco.com/c/en/us/products/collateral/optical-networking/ons-15454-m6-multiservice-transport-platform-mstp/data_sheet_c78-601956.html">Cisco ONS 15454 M6 Multiservice Transport Platform Data Sheet</a></strong></p><figure id="4460ac5f-263d-807b-beb1-c6d3968d4986" class="image" data-notion-image="IMG_2423.jpg" dir="ltr"><a href="IMG_2423.jpg"><img style="width:703.984375px" src="IMG_2423.jpg"/></a></figure><figure id="4460ac5f-263d-80eb-9af5-fbab09edc445" class="equation" data-notion-equation="\small\text{Front View of Chamber mCVT2K 131}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Front View of Chamber mCVT2K 131</span></span></span></span></span></span></div></figure><p id="4460ac5f-263d-80bc-b162-fe03f451b81f" class="" dir="auto">
+</p><figure id="4460ac5f-263d-8008-b6bc-ddea44576ceb" class="image" data-notion-image="front_chassis.png" dir="ltr"><a href="front_chassis.png"><img style="width:660.96875px" src="front_chassis.png"/></a></figure><figure id="4460ac5f-263d-8016-a852-c66f6c36951e" class="equation" data-notion-equation="\small\text{Front View of ONS 15454 M6 Chassis}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Front View of ONS 15454 M6 Chassis</span></span></span></span></span></span></div></figure><figure id="4460ac5f-263d-80be-8fb7-ee07618e45d9" class="image" data-notion-image="chassis_diagram.png" dir="ltr"><a href="chassis_diagram.png"><img style="width:703.984375px" src="chassis_diagram.png"/></a></figure><figure id="4460ac5f-263d-8095-9d4c-e9fad9e50806" class="equation" data-notion-equation="\small\text{Front View of ONS 15454 M6 Chassis Diagram}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Front View of ONS 15454 M6 Chassis Diagram</span></span></span></span></span></span></div></figure><p id="4460ac5f-263d-809a-afad-fe46b173b696" class="" dir="auto">
+</p><h2 id="4460ac5f-263d-8054-ace9-df7194a6fac8" class="" dir="auto">mCVT1K 129 🔘</h2><figure id="4460ac5f-263d-80d2-a807-c76642a676ce" class="image" data-notion-image="IMG_2614.jpg" dir="ltr"><a href="IMG_2614.jpg"><img style="width:703.984375px" src="IMG_2614.jpg"/></a></figure><figure id="4460ac5f-263d-80f9-a686-ec06a4ebdc59" class="equation" data-notion-equation="\small\text{Test Station mCVT1k 129}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Test Station mCVT1k 129</span></span></span></span></span></span></div></figure><h3 id="4460ac5f-263d-8050-9f1f-e9ce21573220" class="" dir="auto"><strong>Equipment in Test Rack</strong></h3><h4 id="4460ac5f-263d-8071-878a-d9accbd66492" class="" dir="auto">1) <strong>Cisco Catalyst 2960 </strong></h4><figure id="4460ac5f-263d-80c4-9662-d62489638e29" class="image" data-notion-image="Cisco_Catalyst_2960_WS-C2960-24TC-L.png" dir="ltr"><a href="Cisco_Catalyst_2960_WS-C2960-24TC-L.png"><img style="width:439.984375px" src="Cisco_Catalyst_2960_WS-C2960-24TC-L.png"/></a></figure><figure id="4460ac5f-263d-8066-a7a3-c188c16c1316" class="equation" data-notion-equation="\small\text{Cisco Catalyst 2960 WS-C2960-24TC-L}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco Catalyst 2960 WS-C2960-24TC-L</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-8013-844a-f8718c017553" class="" dir="auto">2) Cisco Catalyst 2960-X Series</h4><figure id="4460ac5f-263d-800c-8373-cab24e73a203" class="image" data-notion-image="2960_series.png" dir="ltr"><a href="2960_series.png"><img style="width:703.9375px" src="2960_series.png"/></a></figure><figure id="4460ac5f-263d-8001-9823-df907fe4fad5" class="equation" data-notion-equation="\small\text{Cisco Catalyst 2960-X Series Switch}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco Catalyst 2960-X Series Switch</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-8058-8fc5-f2b14f24cc07" class="" dir="auto">3) <strong>Cisco ONE ISR 4331</strong></h4><figure id="4460ac5f-263d-80a4-8d69-fec191d75289" class="image" data-notion-image="C1-CISCO4331_K9_Cisco_ONE_ISR_4331_Router_3GE_2NIM_4G_DRAM.png" dir="ltr"><a href="C1-CISCO4331_K9_Cisco_ONE_ISR_4331_Router_3GE_2NIM_4G_DRAM.png"><img style="width:483.984375px" src="C1-CISCO4331_K9_Cisco_ONE_ISR_4331_Router_3GE_2NIM_4G_DRAM.png"/></a></figure><figure id="4460ac5f-263d-8047-8736-eb4674eb1d7d" class="equation" data-notion-equation="\small\text{C1-CISCO4331/K9, Cisco ONE ISR 4331 Router, 3GE/2NIM/4G DRAM}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9em;vertical-align:-0.225em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">C1-CISCO4331/K9, Cisco ONE ISR 4331 Router, 3GE/2NIM/4G DRAM</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-80f4-af71-cc8c9ae05b5e" class="" dir="auto">4) <strong>Cisco UCS C22 M3</strong></h4><figure id="4460ac5f-263d-8089-b1d2-d42f5c0440e6" class="image" data-notion-image="Cisco_UCS_C22_M3%201.png" dir="ltr"><a href="Cisco_UCS_C22_M3%201.png"><img style="width:703.890625px" src="Cisco_UCS_C22_M3%201.png"/></a></figure><figure id="4460ac5f-263d-8048-843a-fe3323efa528" class="equation" data-notion-equation="\small\text{Cisco UCS C22 M3 High-Density Rack-Mount Server Small Form Factor}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco UCS C22 M3 High-Density Rack-Mount Server Small Form Factor</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-806e-aafa-e12fccc80edf" class="" dir="auto">5) <strong>Cisco C220 M5</strong></h4><figure id="4460ac5f-263d-80c5-8b71-e044e413ff4c" class="image" data-notion-image="Cisco_C220_M5.png" dir="ltr"><a href="Cisco_C220_M5.png"><img style="width:703.921875px" src="Cisco_C220_M5.png"/></a></figure><figure id="4460ac5f-263d-800e-a3ee-c1f71d629783" class="equation" data-notion-equation="\small\text{Cisco C220 M5 1U Rack Server}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco C220 M5 1U Rack Server</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-806a-bc95-f710b58806b0" class="" dir="auto">6) Cisco C8300-2N2S-6T (Catalyst 8000 Edge Platforms) With <strong>Ethernet Switch Service Module</strong></h4><figure id="4460ac5f-263d-80c7-8b82-d665be73cb80" class="image" data-notion-image="ISR(1).png" dir="ltr"><a href="ISR(1).png"><img style="width:525.96875px" src="ISR(1).png"/></a></figure><figure id="4460ac5f-263d-80d4-a601-edbfc6a8429d" class="equation" data-notion-equation="\small\text{ Cisco Catalyst 8000 Edge Platforms C8300-2N2S-6T}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord"> Cisco Catalyst 8000 Edge Platforms C8300-2N2S-6T</span></span></span></span></span></span></div></figure><figure id="4460ac5f-263d-8044-b674-f92d144c4d56" class="image" data-notion-image="Ethernet_Switch_Service_Module.png" dir="ltr"><a href="Ethernet_Switch_Service_Module.png"><img style="width:703.875px" src="Ethernet_Switch_Service_Module.png"/></a></figure><figure id="4460ac5f-263d-8046-a7b4-f33d06621a55" class="equation" data-notion-equation="\small\text{Cisco Catalyst 8000 SM-Based Switching Modules}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco Catalyst 8000 SM-Based Switching Modules</span></span></span></span></span></span></div></figure><figure id="4460ac5f-263d-809d-ad7f-e1632fd920b8" class="image" data-notion-image="edge_and_switch.png" dir="ltr"><a href="edge_and_switch.png"><img style="width:703.96875px" src="edge_and_switch.png"/></a></figure><figure id="4460ac5f-263d-80bd-9c8b-e7e3417f9509" class="equation" data-notion-equation="\small\text{Real Device At Test Station}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Real Device At Test Station</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-80d5-9951-dd38d28dde7a" class="" dir="auto"><mark class="highlight-blue_background" data-notion-highlight="blue_background">7) Power Cycling Box</mark></h4><figure id="4460ac5f-263d-80d3-a0b3-d7c12b908476" class="image" data-notion-image="power_cycling_box.png" dir="ltr"><a href="power_cycling_box.png"><img style="width:703.984375px" src="power_cycling_box.png"/></a></figure><figure id="4460ac5f-263d-80cd-afac-ec646d2f374b" class="equation" data-notion-equation="\small\text{Power Cycling Box/Multimek}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9em;vertical-align:-0.225em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Power Cycling Box/Multimek</span></span></span></span></span></span></div></figure><h4 id="4460ac5f-263d-8083-a80d-f689005f76ee" class="" dir="auto">8) Cisco 2901 K9</h4><figure id="4460ac5f-263d-8088-84b8-e7dd8ff6e7b7" class="image" data-notion-image="2901_k9(1).png" dir="ltr"><a href="2901_k9(1).png"><img style="width:633.9375px" src="2901_k9(1).png"/></a></figure><figure id="4460ac5f-263d-80fb-9726-f3d419c798cc" class="equation" data-notion-equation="\small\text{Cisco 2901/K9/1U Rack-Mountable Integrated Services Router (ISR G2)}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9em;vertical-align:-0.225em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">Cisco 2901/K9/1U Rack-Mountable Integrated Services Router (ISR G2)</span></span></span></span></span></span></div></figure><h3 id="4460ac5f-263d-80ff-9783-d85089a0fd46" class="" dir="auto"><strong>Equipment in Chamber</strong></h3><p id="4460ac5f-263d-80ad-b9ca-faf1127fd90e" class="" dir="auto">This station test <strong>Cisco NCS 1000 Series (Network Convergence System) </strong><mark class="highlight-default" data-notion-highlight="default">every equipment is setting base on </mark><a href="https://www.cisco.com/site/us/en/products/networking/optical-networking/network-convergence-system-1000-series/index.html">Cisco Network Convergence System 1000 Series Data Sheet</a> (<a href="https://www.cisco.com/c/en/us/products/collateral/optical-networking/network-convergence-system-1000-series/network-conver-system-1010-ds.html">NCS 1010</a>, <a href="https://www.cisco.com/c/en/us/products/collateral/optical-networking/network-convergence-system-1000-series/network-convergence-system-1014-ds.html">NCS 1014</a>, <a href="https://www.cisco.com/c/en/us/td/docs/optical/ncs1020/hardware/guide/b-ncs1020-hardware-guide/ncs-1020-overview.html">NCS 1020</a>)</p><figure id="4460ac5f-263d-807b-8c7e-ff60a60baf63" class="image" data-notion-image="NCS1010.png" dir="ltr"><a href="NCS1010.png"><img style="width:703.984375px" src="NCS1010.png"/></a></figure><figure id="4460ac5f-263d-80c9-892a-c1f6774b418d" class="equation" data-notion-equation="\small\text{NCS 1010 Chassis Component}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">NCS 1010 Chassis Component</span></span></span></span></span></span></div></figure><figure id="4460ac5f-263d-80a1-9679-e2ba9e5c4a2b" class="image" data-notion-image="NCS_1014.png" dir="ltr"><a href="NCS_1014.png"><img style="width:703.953125px" src="NCS_1014.png"/></a></figure><figure id="4460ac5f-263d-8066-ada6-c5da58197e68" class="equation" data-notion-equation="\small\text{NCS 1014 Chassis Component}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">NCS 1014 Chassis Component</span></span></span></span></span></span></div></figure><figure id="4460ac5f-263d-8064-b2ee-c8cadc776356" class="image" data-notion-image="NCS1020.png" dir="ltr"><a href="NCS1020.png"><img style="width:703.984375px" src="NCS1020.png"/></a></figure><figure id="4460ac5f-263d-80ec-a70d-d161fbbd652c" class="equation" data-notion-equation="\small\text{NCS 1020 Chassis Component}" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8em;vertical-align:-0.175em;"></span><span class="mord text sizing reset-size6 size5"><span class="mord">NCS 1020 Chassis Component</span></span></span></span></span></span></div></figure><table id="4460ac5f-263d-80a5-980f-ebd706b8a5e8" class="simple-table" dir="ltr"><tbody><tr id="4460ac5f-263d-809a-9eaf-d579fbdc9d45" dir="ltr"><td id="?bm&gt;" class="" style="width:35.28125px">1</td><td id="&gt;}{w" class="" style="width:259px">SSD</td><td id="hrN@" class="" style="width:35px">4</td><td id="kSY|" class="" style="width:270px">Front fan trays</td></tr><tr id="4460ac5f-263d-8071-8ce1-ebd2368bb19b" dir="ltr"><td id="?bm&gt;" class="" style="width:35.28125px">2</td><td id="&gt;}{w" class="" style="width:259px">EITU</td><td id="hrN@" class="" style="width:35px">5</td><td id="kSY|" class="" style="width:270px">Type 1 line cards</td></tr><tr id="4460ac5f-263d-8078-8775-d905de68adb9" dir="ltr"><td id="?bm&gt;" class="" style="width:35.28125px">3</td><td id="&gt;}{w" class="" style="width:259px">Controller</td><td id="hrN@" class="" style="width:35px">6</td><td id="kSY|" class="" style="width:270px">Type 2 line cards</td></tr></tbody></table><p id="4460ac5f-263d-8006-8226-c94835e758d8" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
